@@ -14,8 +14,9 @@ Two things kept together because neither is much use alone:
 
 `spec/FORMAT.md` and `spec/ALGORITHM.md` are the **language-neutral contract**. They are
 normative; the Pascal code is one conforming implementation. Ports in other languages
-(Python, PHP intended) are meant to be written from the spec, reading `data/dxcc/`
-directly.
+are meant to be written from the spec, reading `data/dxcc/` directly. One exists:
+`parsers/python/` (Python 3.9+, stdlib only, behaviourally equivalent — its README is
+also the porting guide; PHP is the intended next port).
 
 ## Commands
 
@@ -54,6 +55,19 @@ merge gets verified.
 
 Test binaries locate `data/dxcc` and `tests/data` by walking **up from the executable**
 (`uTestData.FindUpwards`, max 5 levels), so cwd does not matter.
+
+The Python port in `parsers/python/` needs Python 3.9+ only — same no-dependencies,
+no-data-prep rule; its `dxcc/rtl.py` and the "Bytes and encoding" section of its README
+explain the Latin-1 representation everything hangs on:
+
+```sh
+cd parsers/python
+make test            # python3 -m unittest discover -s tests -t .  (129 tests)
+make compare         # tools/compare-with-pascal.sh -- dump-tables cmp x3 + ~930k-row
+                     # corpus through both CLIs, stdout and stderr diffed, both variants
+tools/dxcclookup ... # flag- and output-identical to the Pascal dxcclookup
+python3 -m unittest tests.test_pattern -v            # one suite
+```
 
 Packaging a distributable archive (needs **GNU tar** — on macOS `brew install gnu-tar`
 and `TAR=gtar`):

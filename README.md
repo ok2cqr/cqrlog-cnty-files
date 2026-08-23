@@ -17,6 +17,7 @@ data/          the country files
 spec/          the format and the algorithm, language-neutral
 parsers/
   pascal/        the reference implementation (Free Pascal)
+  python/        a conforming port (Python 3.9+, stdlib only)
 tools/         feeding CQRLOG itself, and building a distributable archive
 packaging/     the README that ships inside that archive
 docs/          how the equivalence was established, and open data issues
@@ -168,8 +169,10 @@ Full detail in [spec/FORMAT.md](spec/FORMAT.md).
 
 ## Writing a parser in another language
 
-This is what the repository is arranged for. Python and PHP ports are the
-intended next ones.
+This is what the repository is arranged for. A conforming Python port exists
+in [`parsers/python/`](parsers/python/) — its README doubles as a porting
+guide, including the one representation decision that matters (bytes in,
+Latin-1 throughout) — and a PHP port is the intended next one.
 
 1. Read [spec/FORMAT.md](spec/FORMAT.md) and [spec/ALGORITHM.md](spec/ALGORITHM.md).
    Between them they specify the whole thing, with no reference to Pascal.
@@ -209,7 +212,12 @@ def build_country_table(d: Path, expand: bool = True) -> list[str]:
 ```
 
 To check your merge is right, compare against `tools/build-tables.sh`, which
-writes the same content out as files.
+writes the same content out as files. (The sketch is an illustration, not the
+byte-exact recipe: for output that compares byte for byte with
+`--dump-tables`, strip CR only during the merge and leave the below-32 filter
+to table loading, and do not decode with `errors="replace"` — see
+`parsers/python/dxcc/source.py` and the "Bytes and encoding" section of
+[`parsers/python/README.md`](parsers/python/README.md) for the exact rules.)
 
 ## The data
 

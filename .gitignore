@@ -9,3 +9,7 @@ build/
 *.o
 *.ppu
 *.compiled
+
+# Python bytecode caches
+__pycache__/
+*.pyc

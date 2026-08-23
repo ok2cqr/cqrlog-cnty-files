@@ -1,0 +1,82 @@
+"""Phase 0: proves the shipped data is present, that dxcc.source assembles it
+and that the engine loads the result.  If this fails, nothing else in the
+suite is meaningful."""
+
+import os
+import unittest
+
+from dxcc.source import COUNTRY_FILE_NAMES
+
+from tests.support import testdata
+from tests.support.adapter import TableAdapter
+from tests.support.refparser import reference_entries
+
+
+class SmokeTest(unittest.TestCase):
+    def test_dxcc_data_is_present(self):
+        self.assertTrue(testdata.have_dxcc_data(),
+                        'data/dxcc is incomplete -- expected the OK1RR files in '
+                        + testdata.dxcc_data_dir())
+
+    def test_mini_table_loads(self):
+        table = TableAdapter.from_text(testdata.mini_table())
+        # 30 lines, but several carry more than one mark.
+        self.assertGreater(table.count(), 30,
+                           'mini.tab should yield more than 30 marks, got %d'
+                           % table.count())
+
+    def test_plain_table_loads(self):
+        table = testdata.plain_loaded()
+        # Pinned so that a data refresh which silently loses half the file is
+        # caught here, rather than as a puzzling resolution change somewhere
+        # else.
+        #
+        # 21560 -> 21564 when the two OK1/OK2 lines from
+        # docs/proposals/ctyfiles-ok-license-gap-1993-2005.md were applied to
+        # AreaOK1RR.tbl: two lines carrying two marks each.  Any other
+        # movement wants explaining before this number is edited.
+        self.assertEqual(21564, table.count(),
+                         'mark count of the plain country.tab')
+
+    def test_expanded_table_is_larger(self):
+        self.assertGreater(testdata.expanded_loaded().count(),
+                           testdata.plain_loaded().count(),
+                           'the %-expanded table must hold more marks')
+
+    def test_deleted_table_loads(self):
+        table = testdata.deleted_loaded()
+        self.assertGreater(table.count(), 0,
+                           'country_del.tab should hold marks, got %d'
+                           % table.count())
+
+    def test_missing_file_does_not_crash(self):
+        # load_from_file reports the problem and marks the table unloaded; it
+        # does not raise.
+        table = TableAdapter.from_file(
+            os.path.join(testdata.data_dir(), 'no-such-file.tab'))
+        self.assertEqual(0, table.count(),
+                         'a table that failed to load reports no marks')
+
+    def test_merge_order_is_country_call_resolution_area(self):
+        # The concatenation order is load-bearing: the sort is stable and
+        # find keeps the first of two equally good candidates, so whichever
+        # file contributed a mark first wins a tie.  Assert the order rather
+        # than trusting the constant.
+        self.assertEqual(3, len(COUNTRY_FILE_NAMES))
+        self.assertEqual('Country.tab', COUNTRY_FILE_NAMES[0])
+        self.assertEqual('CallResolution.tbl', COUNTRY_FILE_NAMES[1])
+        self.assertEqual('AreaOK1RR.tbl', COUNTRY_FILE_NAMES[2])
+
+    def test_distinct_description_count_is_pinned(self):
+        # Addition over the Pascal 125: pins the no-capacity-ceiling claim of
+        # spec/ALGORITHM.md section 8 -- the legacy engine capped
+        # descriptions at 10000 and the current files already need 9056.
+        # Moves on a data refresh, like the mark count above.
+        entries = reference_entries(testdata.plain_table())
+        descriptions = {line.split('\t', 1)[1] for line in entries}
+        self.assertEqual(9056, len(descriptions),
+                         'distinct descriptions in the plain country.tab')
+
+
+if __name__ == '__main__':
+    unittest.main()
