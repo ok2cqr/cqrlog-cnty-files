@@ -13,3 +13,6 @@ build/
 # Python bytecode caches
 __pycache__/
 *.pyc
+
+# Go build output
+parsers/go/bin/

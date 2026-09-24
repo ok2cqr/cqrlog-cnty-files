@@ -1,0 +1,88 @@
+package dxcc
+
+// Phase 0: proves the shipped data is present, that source.go assembles it
+// and that the engine loads the result.  If this fails, nothing else in the
+// suite is meaningful.
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func TestDxccDataIsPresent(t *testing.T) {
+	dir := dxccDataDir(t)
+	names := append(CountryFileNames[:], DeletedFileName, ExceptionsFileName, AmbiguousFileName)
+	for _, name := range names {
+		if _, err := os.Stat(filepath.Join(dir, name)); err != nil {
+			t.Errorf("data/dxcc is incomplete: %v", err)
+		}
+	}
+}
+
+func TestMiniTableLoads(t *testing.T) {
+	// 30 lines, but several carry more than one mark.
+	if n := newTable(miniTable(t)).count(); n <= 30 {
+		t.Errorf("mini.tab should yield more than 30 marks, got %d", n)
+	}
+}
+
+func TestPlainTableLoads(t *testing.T) {
+	// Pinned so that a data refresh which silently loses half the file is
+	// caught here, rather than as a puzzling resolution change elsewhere.
+	//
+	// 21560 -> 21564 when the two OK1/OK2 lines from
+	// docs/proposals/ctyfiles-ok-license-gap-1993-2005.md were applied to
+	// AreaOK1RR.tbl.  Any other movement wants explaining before this number
+	// is edited.
+	if n := plainLoaded(t).count(); n != 21564 {
+		t.Errorf("mark count of the plain country.tab = %d, want 21564", n)
+	}
+}
+
+func TestExpandedTableIsLarger(t *testing.T) {
+	if expandedLoaded(t).count() <= plainLoaded(t).count() {
+		t.Errorf("the %%-expanded table must hold more marks")
+	}
+}
+
+func TestDeletedTableLoads(t *testing.T) {
+	if n := deletedLoaded(t).count(); n <= 0 {
+		t.Errorf("country_del.tab should hold marks, got %d", n)
+	}
+}
+
+func TestMissingFileDoesNotCrash(t *testing.T) {
+	table, err := LoadTableFile(filepath.Join("testdata", "no-such-file.tab"), nil)
+	if err == nil {
+		t.Error("a missing file should be reported")
+	}
+	if table == nil || table.Count() != 0 || table.Loaded() {
+		t.Error("a table that failed to load reports no marks and is not loaded")
+	}
+}
+
+func TestMergeOrderIsCountryCallResolutionArea(t *testing.T) {
+	// The concatenation order is load-bearing: the sort is stable and Find
+	// keeps the first of two equally good candidates.  Assert the order
+	// rather than trusting the constant.
+	want := [...]string{"Country.tab", "CallResolution.tbl", "AreaOK1RR.tbl"}
+	if CountryFileNames != want {
+		t.Errorf("merge order = %v, want %v", CountryFileNames, want)
+	}
+}
+
+func TestDistinctDescriptionCountIsPinned(t *testing.T) {
+	// Addition over the Pascal 125: pins the no-capacity-ceiling claim of
+	// spec/ALGORITHM.md section 8 -- the legacy engine capped descriptions
+	// at 10000 and the current files already need 9056.  Moves on a data
+	// refresh, like the mark count above.
+	seen := make(map[string]bool)
+	for _, line := range referenceEntries(plainTable(t)) {
+		seen[line[strings.IndexByte(line, '\t')+1:]] = true
+	}
+	if len(seen) != 9056 {
+		t.Errorf("distinct descriptions in the plain country.tab = %d, want 9056", len(seen))
+	}
+}

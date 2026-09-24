@@ -18,6 +18,7 @@ spec/          the format and the algorithm, language-neutral
 parsers/
   pascal/        the reference implementation (Free Pascal)
   python/        a conforming port (Python 3.9+, stdlib only)
+  go/            a conforming port (Go 1.21+, stdlib only)
 tools/         feeding CQRLOG itself, and building a distributable archive
 packaging/     the README that ships inside that archive
 docs/          how the equivalence was established, and open data issues
@@ -172,7 +173,9 @@ Full detail in [spec/FORMAT.md](spec/FORMAT.md).
 This is what the repository is arranged for. A conforming Python port exists
 in [`parsers/python/`](parsers/python/) — its README doubles as a porting
 guide, including the one representation decision that matters (bytes in,
-Latin-1 throughout) — and a PHP port is the intended next one.
+Latin-1 throughout) — and a Go port in [`parsers/go/`](parsers/go/), whose
+`Engine` is shaped for embedding in a service. A PHP port is the intended
+next one.
 
 1. Read [spec/FORMAT.md](spec/FORMAT.md) and [spec/ALGORITHM.md](spec/ALGORITHM.md).
    Between them they specify the whole thing, with no reference to Pascal.

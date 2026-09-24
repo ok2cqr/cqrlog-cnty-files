@@ -14,9 +14,11 @@ Two things kept together because neither is much use alone:
 
 `spec/FORMAT.md` and `spec/ALGORITHM.md` are the **language-neutral contract**. They are
 normative; the Pascal code is one conforming implementation. Ports in other languages
-are meant to be written from the spec, reading `data/dxcc/` directly. One exists:
+are meant to be written from the spec, reading `data/dxcc/` directly. Two exist:
 `parsers/python/` (Python 3.9+, stdlib only, behaviourally equivalent — its README is
-also the porting guide; PHP is the intended next port).
+also the porting guide) and `parsers/go/` (Go 1.21+, stdlib only, same equivalence
+harness; its `dxcc.Engine` is the intended base for an HTTP service). PHP is the
+intended next port.
 
 ## Commands
 
@@ -67,6 +69,19 @@ make compare         # tools/compare-with-pascal.sh -- dump-tables cmp x3 + ~930
                      # corpus through both CLIs, stdout and stderr diffed, both variants
 tools/dxcclookup ... # flag- and output-identical to the Pascal dxcclookup
 python3 -m unittest tests.test_pattern -v            # one suite
+```
+
+The Go port in `parsers/go/` needs Go 1.21+ only (module
+`github.com/ok2cqr/cqrlog-cnty-files/parsers/go`, one package `dxcc`). Go strings are
+byte strings, so no encoding shim is needed — never convert engine text to runes:
+
+```sh
+cd parsers/go
+make test            # go vet + go test ./...  (135 tests)
+make race            # the suite under -race; Engine is shared across goroutines
+make compare         # tools/compare-with-pascal.sh -- same three checks as Python's,
+                     # corpus from parsers/python/tools/gen_corpus.py (needs python3)
+go test ./dxcc -run TestHashMatchesDigit             # one test
 ```
 
 Packaging a distributable archive (needs **GNU tar** — on macOS `brew install gnu-tar`
