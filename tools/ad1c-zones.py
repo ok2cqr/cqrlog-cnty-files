@@ -140,7 +140,12 @@ def main():
 
     lines, report = [], collections.defaultdict(list)
     for call, name, adif, cq, itu in ad1c_overrides(args.cty_dir):
-        a = _resolve(engine, call, args.since)
+        # Compare on the date the new entry would start, so that a rerun
+        # sees the entry it wrote last time.
+        since = args.since
+        if name == 'United States':
+            since = max(since, issued.get(call, ''))
+        a = _resolve(engine, call, since)
         e = a.entry
         if not a.found or not e.adif or int(e.adif) != adif:
             report['entity differs (not handled here)'].append(call)
@@ -151,9 +156,7 @@ def main():
             report['already has an exact entry'].append(
                 f'{call} ({a.pattern})')
             continue
-        since = args.since
         if name == 'United States':
-            since = max(since, issued.get(call, ''))
             st = states.get(call)
             if st is None:
                 report['not active in FCC ULS'].append(call)

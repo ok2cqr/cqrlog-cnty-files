@@ -73,6 +73,9 @@ possibly be right.
 
 ### Held back for review (9)
 
+Since resolved, six of them applied; see
+[ctyfiles-ad1c-review-2026.md](ctyfiles-ad1c-review-2026.md), part 2.
+
 | call | reason |
 |---|---|
 | KE7LBB, W4TLK | not active in the FCC ULS |
@@ -103,7 +106,10 @@ tools/ad1c-zones.py CTY_DIR FCC_DIR --since YYYY/MM/DD --lines new.tbl --report 
 ```
 
 Calls already fixed are skipped, so `new.tbl` holds only new or changed
-cases. Check `review.txt`, append `new.tbl` to `CallResolution.tbl`, and
+cases. Run `tools/ad1c-us-entities.py` the same way for entity changes in the
+US family (see [ctyfiles-ad1c-review-2026.md](ctyfiles-ad1c-review-2026.md));
+it takes the release's "Added/changed" calls from HISTORY.TXT as
+`--release-calls`. Check `review.txt`, append `new.tbl` to `CallResolution.tbl`, and
 update the pinned counts. A station that moved again has an older exact
 entry already; the tool lists it under "already has an exact entry". Close
 that entry's validity and add the new one by hand.

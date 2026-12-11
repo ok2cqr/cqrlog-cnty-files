@@ -42,10 +42,14 @@ func TestPlainTableLoads(t *testing.T) {
 	//
 	// 21566 -> 23707 when the 2141 exact-call CQ/ITU zone corrections from
 	// docs/proposals/ctyfiles-zones-ad1c-2026.md were appended to
-	// CallResolution.tbl, one mark each.  Any other movement wants
+	// CallResolution.tbl, one mark each.
+	//
+	// 23707 -> 23925 with docs/proposals/ctyfiles-ad1c-review-2026.md: 11
+	// prefix marks in AreaOK1RR.tbl, 6 held-back zone calls and 201 entity
+	// corrections in CallResolution.tbl.  Any other movement wants
 	// explaining before this number is edited.
-	if n := plainLoaded(t).count(); n != 23707 {
-		t.Errorf("mark count of the plain country.tab = %d, want 23707", n)
+	if n := plainLoaded(t).count(); n != 23925 {
+		t.Errorf("mark count of the plain country.tab = %d, want 23925", n)
 	}
 }
 
@@ -87,12 +91,12 @@ func TestDistinctDescriptionCountIsPinned(t *testing.T) {
 	// at 10000 and the current files already need 9056.  Moves on a data
 	// refresh, like the mark count above; 9056 -> 9059 with the India local
 	// patch (two lines replaced by four); 9059 -> 9185 with the AD1C zone
-	// corrections.
+	// corrections; 9185 -> 9220 with the AD1C review.
 	seen := make(map[string]bool)
 	for _, line := range referenceEntries(plainTable(t)) {
 		seen[line[strings.IndexByte(line, '\t')+1:]] = true
 	}
-	if len(seen) != 9185 {
-		t.Errorf("distinct descriptions in the plain country.tab = %d, want 9185", len(seen))
+	if len(seen) != 9220 {
+		t.Errorf("distinct descriptions in the plain country.tab = %d, want 9220", len(seen))
 	}
 }

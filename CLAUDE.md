@@ -53,6 +53,8 @@ tools/dxcclookup --dump-tables DIR        # in-memory merge, written out
 tools/build-tables.sh [outdir]            # the same merge as a shell script
 tools/ad1c-zones.py CTY FCC --since YYYY/MM/DD --lines L --report R
                                           # repo root; CQ/ITU zone fixes from AD1C
+tools/ad1c-us-entities.py CTY FCC --since D --release-date D --release-calls C,.. --lines L --report R
+                                          # repo root; US-family entity fixes, FCC-confirmed
 ```
 
 `--dump-tables` and `build-tables.sh` must agree byte for byte; that is how a port's

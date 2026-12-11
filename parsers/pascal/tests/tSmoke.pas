@@ -72,9 +72,13 @@ begin
 
     21566 -> 23707 when the 2141 exact-call CQ/ITU zone corrections from
     docs/proposals/ctyfiles-zones-ad1c-2026.md were appended to
-    CallResolution.tbl, one mark each.  Any other movement wants explaining
-    before this number is edited. }
-  AssertEquals('mark count of the plain country.tab', 23707, T.Count);
+    CallResolution.tbl, one mark each.
+
+    23707 -> 23925 with docs/proposals/ctyfiles-ad1c-review-2026.md: 11
+    prefix marks in AreaOK1RR.tbl, 6 held-back zone calls and 201 entity
+    corrections in CallResolution.tbl.  Any other movement wants
+    explaining before this number is edited. }
+  AssertEquals('mark count of the plain country.tab', 23925, T.Count);
 end;
 
 procedure TSmokeTest.ExpandedTableIsLarger;
