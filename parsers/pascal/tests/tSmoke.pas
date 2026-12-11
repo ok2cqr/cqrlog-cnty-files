@@ -64,9 +64,13 @@ begin
 
     21560 -> 21564 when the two OK1/OK2 lines from
     docs/proposals/ctyfiles-ok-license-gap-1993-2005.md were applied to
-    AreaOK1RR.tbl: two lines carrying two marks each.  Any other movement
-    wants explaining before this number is edited. }
-  AssertEquals('mark count of the plain country.tab', 21564, T.Count);
+    AreaOK1RR.tbl: two lines carrying two marks each.
+
+    21564 -> 21566 when the India VU2[1-9]%% / VU3[1-9]%% lines from
+    docs/proposals/ctyfiles-india-vu22-vu33-2025.md were applied: two new
+    lines of one mark each (VU2 VU3 was split in two, marks unchanged).
+    Any other movement wants explaining before this number is edited. }
+  AssertEquals('mark count of the plain country.tab', 21566, T.Count);
 end;
 
 procedure TSmokeTest.ExpandedTableIsLarger;

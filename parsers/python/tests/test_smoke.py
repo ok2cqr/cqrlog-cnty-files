@@ -33,9 +33,14 @@ class SmokeTest(unittest.TestCase):
         #
         # 21560 -> 21564 when the two OK1/OK2 lines from
         # docs/proposals/ctyfiles-ok-license-gap-1993-2005.md were applied to
-        # AreaOK1RR.tbl: two lines carrying two marks each.  Any other
-        # movement wants explaining before this number is edited.
-        self.assertEqual(21564, table.count(),
+        # AreaOK1RR.tbl: two lines carrying two marks each.
+        #
+        # 21564 -> 21566 when the India VU2[1-9]%% / VU3[1-9]%% lines from
+        # docs/proposals/ctyfiles-india-vu22-vu33-2025.md were applied: two
+        # new lines of one mark each (VU2 VU3 was split in two, marks
+        # unchanged).  Any other movement wants explaining before this
+        # number is edited.
+        self.assertEqual(21566, table.count(),
                          'mark count of the plain country.tab')
 
     def test_expanded_table_is_larger(self):
@@ -71,10 +76,11 @@ class SmokeTest(unittest.TestCase):
         # Addition over the Pascal 125: pins the no-capacity-ceiling claim of
         # spec/ALGORITHM.md section 8 -- the legacy engine capped
         # descriptions at 10000 and the current files already need 9056.
-        # Moves on a data refresh, like the mark count above.
+        # Moves on a data refresh, like the mark count above; 9056 -> 9059
+        # with the India local patch (two lines replaced by four).
         entries = reference_entries(testdata.plain_table())
         descriptions = {line.split('\t', 1)[1] for line in entries}
-        self.assertEqual(9056, len(descriptions),
+        self.assertEqual(9059, len(descriptions),
                          'distinct descriptions in the plain country.tab')
 
 

@@ -2,10 +2,11 @@
 
 ## Provenance
 
-These files are the CQRLOG country file set, maintained by **Martin, OK1RR**
-(`martin@ok1rr.com`). They are not authored here. This repository redistributes
-them and documents their format; corrections to the *data* belong upstream with
-OK1RR, not in a pull request here.
+These files are the CQRLOG country file set, built by **Martin, OK1RR**
+(`martin@ok1rr.com`). **OK1RR no longer maintains them**, so since his last
+release (`cqrlog-cty260205`) corrections are made **here**, by hand, each one
+listed under **Local changes** below. Everything not listed there is still
+OK1RR's work, byte for byte.
 
 Upstream distributes the set as a dated tarball, `cqrlog-cty<YYMMDD>.tar.gz` —
 the number is both the version and the release date. CQRLOG fetches it from
@@ -73,10 +74,14 @@ no such source here and is simply absent.
 
 ## Refreshing
 
+*Historical: there will be no further upstream releases. Kept in case OK1RR
+(or a successor) publishes one again.* A refresh would overwrite the
+**Local changes** below; each would then have to be re-applied, or dropped
+if the new release already covers it.
+
 Unpack the upstream tarball and copy the files in. Nothing is generated,
-transformed or normalised, so the files here stay byte identical to what OK1RR
-shipped — with the single exception listed under **Local patches** below, which
-the copy will revert and which you have to put back.
+transformed or normalised, so the files here stay byte identical to what was
+shipped.
 
 ```sh
 tar xzf cqrlog-cty260205.tar.gz -C /tmp/cty
@@ -94,10 +99,10 @@ cd parsers/pascal && make test
 
 `tSmoke` pins the number of marks the tables load to, so a refresh that
 silently loses half a file fails there — and so does one that reverted the
-local patch, since that is 4 marks. Beyond that the suite tests behaviour, not
-data, so it will not tell you which callsigns changed meaning.
+local changes, since together they are 6 marks. Beyond that the suite tests
+behaviour, not data, so it will not tell you which callsigns changed meaning.
 
-If it fails on the mark count, re-apply the patch from **Local patches** and
+If it fails on the mark count, re-apply the changes from **Local changes** and
 run it again before looking any further.
 
 If you want to know that, diff the resolutions before and after:
@@ -132,10 +137,13 @@ desynchronises them.
   it, but the statistics are still wrong.
 - After updating country files in CQRLOG, run "Rebuild DXCC statistics".
 
-## Local patches
+## Local changes
 
-`data/dxcc/` is otherwise a verbatim drop-in, with one deliberate exception.
-**A refresh will silently revert it, so it has to be re-applied by hand.**
+Every departure from OK1RR's last release, in the order made. Since nobody
+upstream maintains the set any more, new corrections go here: edit the file
+directly (keep its LF line endings and Latin-1 bytes; never reformat), add a
+section below, write the reasoning up in `docs/proposals/`, and update the
+pinned counts in the smoke tests of all three parsers.
 
 ### 1. Czech call areas, 1993-01-01 to 2005-04-30
 
@@ -155,7 +163,29 @@ affected — only the country string, which is what the log shows.
 
 Reasoning, evidence and the boundary table are in
 [../docs/proposals/ctyfiles-ok-license-gap-1993-2005.md](../docs/proposals/ctyfiles-ok-license-gap-1993-2005.md).
-It belongs upstream with OK1RR; until it gets there it lives here.
 
-`tSmoke.PlainTableLoads` pins the mark count at 21564, which is 4 higher than
-the unpatched set — so if a refresh drops these lines, `make test` says so.
+### 2. India: new VU2x / VU3x series, and General / Restricted Grade
+
+In `AreaOK1RR.tbl`, two lines added immediately before the
+`VU## 8[T-Y]## A[T-W]## V[TVW]##|India, Special Station` entry, and OK1RR's
+`VU2 VU3|India|…|=324` line split in two:
+
+```
+VU2[1-9]%%|India, General Grade|AS|-5.5|29N|77E|41|22||R|2025/06/25-=324
+VU3[1-9]%%|India, Restricted Grade|AS|-5.5|29N|77E|41|22||R|2025/06/25-=324
+…
+VU2|India, General Grade|AS|-5.5|29N|77E|41|22||R|=324
+VU3|India, Restricted Grade|AS|-5.5|29N|77E|41|22||R|=324
+```
+
+Since 2025-06-25 WPC issues new licences as VU21–VU29 + two letters (General
+Grade, e.g. VU22DX) and VU31–VU39 + two letters (Restricted Grade, e.g.
+VU33AC). Upstream had nothing for them, so they fell
+to `VU##`, "India, Special Station". The split also changes the string for
+every existing VU2 / VU3 call from plain "India" to the grade. ADIF is 324
+throughout, so DXCC standings are unaffected. Reasoning and sources in
+[../docs/proposals/ctyfiles-india-vu22-vu33-2025.md](../docs/proposals/ctyfiles-india-vu22-vu33-2025.md).
+
+`tSmoke.PlainTableLoads` pins the mark count at 21566, 6 higher than OK1RR's
+last release (4 + 2); the Python and Go smoke tests also pin the distinct
+description count at 9059 (OK1RR: 9056).

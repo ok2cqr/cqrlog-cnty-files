@@ -91,7 +91,7 @@ one.
 engines did this identically, on the data as OK1RR ships it — which is what
 makes it a data finding rather than an engine difference. Written up in
 [proposals/ctyfiles-ok-license-gap-1993-2005.md](proposals/ctyfiles-ok-license-gap-1993-2005.md)
-and since applied to `data/dxcc/AreaOK1RR.tbl` as a local patch.
+and since applied to `data/dxcc/AreaOK1RR.tbl` as a local change.
 
 Note what this means for the equivalence figures above: they were measured on
 the **unpatched** data, and they still stand for it. The patch adds two marks

@@ -5285,10 +5285,13 @@ VU7MY/VU[23]%% VU7MY/VU[23]%%%|Laccadive Islands (Lakshadweep)|AS|-5.5|10.9394N|
 VU4|Andaman & Nicobar Islands|AS|-5.5|11.6672N|92.7629E|49|26||R|=11
 VU7|Laccadive Islands (Lakshadweep)|AS|-5.5|10.9394N|72.2914E|41|22||R|=142
 8[T-Y][12356890] A[T-W][12356890] V[TVW][12356890]|India, Special Station|AS|-5.5|29N|77E|41|22||R|=324
+VU2[1-9]%%|India, General Grade|AS|-5.5|29N|77E|41|22||R|2025/06/25-=324
+VU3[1-9]%%|India, Restricted Grade|AS|-5.5|29N|77E|41|22||R|2025/06/25-=324
 VU## 8[T-Y]## A[T-W]## V[TVW]##|India, Special Station|AS|-5.5|29N|77E|41|22||R|=324
 VU[2-3]%%/F1 VU[2-3]%%%/F1|India, Special Station (Formula 1 Car Racing)|AS|-5.5|29N|77E|41|22||R|=324
 VU[156890]|India, Special Station|AS|-5.5|29N|77E|41|22||R|=324
-VU2 VU3|India|AS|-5.5|29N|77E|41|22||R|=324
+VU2|India, General Grade|AS|-5.5|29N|77E|41|22||R|=324
+VU3|India, Restricted Grade|AS|-5.5|29N|77E|41|22||R|=324
 XE X[A-DF-I] 4[A-C] 6[D-J]|Mexico|NA|6|23N|103W|10|06||R|=50
 XE1|Central Mexico|NA|6|23N|103W|10|06||R|=50
 XE2|North Mexico|NA|6|30N|110W|10|06||R|=50

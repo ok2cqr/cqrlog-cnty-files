@@ -34,10 +34,14 @@ func TestPlainTableLoads(t *testing.T) {
 	//
 	// 21560 -> 21564 when the two OK1/OK2 lines from
 	// docs/proposals/ctyfiles-ok-license-gap-1993-2005.md were applied to
-	// AreaOK1RR.tbl.  Any other movement wants explaining before this number
-	// is edited.
-	if n := plainLoaded(t).count(); n != 21564 {
-		t.Errorf("mark count of the plain country.tab = %d, want 21564", n)
+	// AreaOK1RR.tbl.
+	//
+	// 21564 -> 21566 when the India VU2[1-9]%% / VU3[1-9]%% lines from
+	// docs/proposals/ctyfiles-india-vu22-vu33-2025.md were applied: two new
+	// lines of one mark each (VU2 VU3 was split in two, marks unchanged).
+	// Any other movement wants explaining before this number is edited.
+	if n := plainLoaded(t).count(); n != 21566 {
+		t.Errorf("mark count of the plain country.tab = %d, want 21566", n)
 	}
 }
 
@@ -77,12 +81,13 @@ func TestDistinctDescriptionCountIsPinned(t *testing.T) {
 	// Addition over the Pascal 125: pins the no-capacity-ceiling claim of
 	// spec/ALGORITHM.md section 8 -- the legacy engine capped descriptions
 	// at 10000 and the current files already need 9056.  Moves on a data
-	// refresh, like the mark count above.
+	// refresh, like the mark count above; 9056 -> 9059 with the India local
+	// patch (two lines replaced by four).
 	seen := make(map[string]bool)
 	for _, line := range referenceEntries(plainTable(t)) {
 		seen[line[strings.IndexByte(line, '\t')+1:]] = true
 	}
-	if len(seen) != 9056 {
-		t.Errorf("distinct descriptions in the plain country.tab = %d, want 9056", len(seen))
+	if len(seen) != 9059 {
+		t.Errorf("distinct descriptions in the plain country.tab = %d, want 9059", len(seen))
 	}
 }

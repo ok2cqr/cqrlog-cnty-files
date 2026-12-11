@@ -5,7 +5,7 @@ patch on top of OK1RR's set**.
 
 That last part is the catch: `data/dxcc/` is a wholesale drop-in, so the next
 refresh will silently drop this change. It has to be re-applied by hand until
-OK1RR takes it upstream — see the "Local patches" section of
+OK1RR takes it upstream — see the "Local changes" section of
 [../../data/README.md](../../data/README.md), which lists it, and `tSmoke`,
 whose pinned mark count (21564) fails if it goes missing.
 

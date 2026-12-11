@@ -6,8 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Two things kept together because neither is much use alone:
 
-- `data/dxcc/` — Martin OK1RR's DXCC country file set, a **verbatim** redistribution of
-  an upstream tarball.
+- `data/dxcc/` — Martin OK1RR's DXCC country file set (last upstream release
+  `cqrlog-cty260205`). OK1RR no longer maintains it, so **we do**: hand-made
+  corrections on top, each listed in `data/README.md` under *Local changes*.
 - `parsers/pascal/` — the reference implementation of the engine that reads it, a
   modernised port of CQRLOG's `odbec.pas` + `znacmech.pas`, proven equivalent to the
   original before that engine was dropped.
@@ -174,11 +175,14 @@ entity — all provinces share ADIF 100. Do not "restore" the original behaviour
 not touch the explicit `/W` and `/X` slash patterns in `AreaOK1RR.tbl`, which are
 answered by the whole-string exact match before any rewriting.
 
-**`data/` is upstream's, byte for byte.** Never edit, normalise or reformat it;
-`.gitattributes` marks it `-text` so git cannot rewrite line endings. Refreshing = copy
-all files at once from the upstream tarball (see `data/README.md`). Data corrections
-belong upstream with OK1RR — that is why the verified Czech-call-area fix in
-`docs/proposals/` is written down but **not applied**.
+**`data/` is edited only line by line, and every change is recorded.** OK1RR no longer
+maintains the set, so data corrections are made here — but never normalise, reformat or
+re-encode the files (LF endings, Latin-1 bytes; `.gitattributes` marks them `-text`).
+Each correction gets: a section under *Local changes* in `data/README.md`, a write-up
+in `docs/proposals/`, and updated pinned counts in the smoke tests of all three parsers
+(mark count; Python/Go also distinct descriptions — `go test -count=1`, the Go test
+cache does not notice data edits). A change that moves an ADIF needs a much stronger
+case than one that only changes a description string.
 
 **Behaviour changes go in the spec too.** `spec/` is what other implementations are
 written from; a change to matching, collation, merging or splitting that lands only in

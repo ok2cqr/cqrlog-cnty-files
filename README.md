@@ -224,8 +224,9 @@ to table loading, and do not decode with `errors="replace"` — see
 
 ## The data
 
-`data/dxcc/` is Martin OK1RR's set, dropped in verbatim — same bytes, same line
-endings. Refreshing it is a plain copy. See [data/README.md](data/README.md) for
+`data/dxcc/` is Martin OK1RR's set — same bytes, same line endings — plus a
+few hand-made corrections. OK1RR no longer maintains it, so corrections are
+made here, each listed in `data/README.md` under *Local changes*. See [data/README.md](data/README.md) for
 provenance, per-file notes and the rule about replacing all files at once.
 
 `data/extra/` holds `sat_name.tab`, `prop_mode.tab`, `ContestName.tab` and
@@ -286,13 +287,12 @@ deliberately:
 
 - The **US-state override** is not ported; `us_states.tab` ships but is unread.
 - `Ambiguous.tbl` is loaded but not yet consumed by the resolver.
-- `data/dxcc/` carries **one local patch**: two lines restoring Czech call
-  areas between 1993-01-01 and 2005-04-30, which were unreachable in the
-  upstream set. It belongs upstream with OK1RR, and until it gets there a data
-  refresh will revert it — see
-  [data/README.md](data/README.md) under *Local patches*, and
-  [docs/proposals/](docs/proposals/ctyfiles-ok-license-gap-1993-2005.md) for
-  the reasoning.
+- `data/dxcc/` carries **local changes** on top of OK1RR's last release,
+  which nobody upstream maintains any more: Czech call areas between
+  1993-01-01 and 2005-04-30, and India split into General / Restricted Grade
+  including the new VU2x / VU3x series issued since 2025-06-25 — see
+  [data/README.md](data/README.md) under *Local changes*, and
+  [docs/proposals/](docs/proposals/) for the reasoning.
 
 ## Licence
 
