@@ -69,8 +69,12 @@ begin
     21564 -> 21566 when the India VU2[1-9]%% / VU3[1-9]%% lines from
     docs/proposals/ctyfiles-india-vu22-vu33-2025.md were applied: two new
     lines of one mark each (VU2 VU3 was split in two, marks unchanged).
-    Any other movement wants explaining before this number is edited. }
-  AssertEquals('mark count of the plain country.tab', 21566, T.Count);
+
+    21566 -> 23707 when the 2141 exact-call CQ/ITU zone corrections from
+    docs/proposals/ctyfiles-zones-ad1c-2026.md were appended to
+    CallResolution.tbl, one mark each.  Any other movement wants explaining
+    before this number is edited. }
+  AssertEquals('mark count of the plain country.tab', 23707, T.Count);
 end;
 
 procedure TSmokeTest.ExpandedTableIsLarger;

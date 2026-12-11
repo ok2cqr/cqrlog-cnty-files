@@ -51,6 +51,8 @@ tools/dxcclookup --call OK1AYY --date 1992-12-12 --explain
 tools/dxcclookup --csv qsos.csv           # date,callsign in; resolutions out; summary on stderr
 tools/dxcclookup --dump-tables DIR        # in-memory merge, written out
 tools/build-tables.sh [outdir]            # the same merge as a shell script
+tools/ad1c-zones.py CTY FCC --since YYYY/MM/DD --lines L --report R
+                                          # repo root; CQ/ITU zone fixes from AD1C
 ```
 
 `--dump-tables` and `build-tables.sh` must agree byte for byte; that is how a port's

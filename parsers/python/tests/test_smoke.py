@@ -38,9 +38,13 @@ class SmokeTest(unittest.TestCase):
         # 21564 -> 21566 when the India VU2[1-9]%% / VU3[1-9]%% lines from
         # docs/proposals/ctyfiles-india-vu22-vu33-2025.md were applied: two
         # new lines of one mark each (VU2 VU3 was split in two, marks
-        # unchanged).  Any other movement wants explaining before this
-        # number is edited.
-        self.assertEqual(21566, table.count(),
+        # unchanged).
+        #
+        # 21566 -> 23707 when the 2141 exact-call CQ/ITU zone corrections
+        # from docs/proposals/ctyfiles-zones-ad1c-2026.md were appended to
+        # CallResolution.tbl, one mark each.  Any other movement wants
+        # explaining before this number is edited.
+        self.assertEqual(23707, table.count(),
                          'mark count of the plain country.tab')
 
     def test_expanded_table_is_larger(self):
@@ -77,10 +81,11 @@ class SmokeTest(unittest.TestCase):
         # spec/ALGORITHM.md section 8 -- the legacy engine capped
         # descriptions at 10000 and the current files already need 9056.
         # Moves on a data refresh, like the mark count above; 9056 -> 9059
-        # with the India local patch (two lines replaced by four).
+        # with the India local patch (two lines replaced by four); 9059 ->
+        # 9185 with the AD1C zone corrections.
         entries = reference_entries(testdata.plain_table())
         descriptions = {line.split('\t', 1)[1] for line in entries}
-        self.assertEqual(9059, len(descriptions),
+        self.assertEqual(9185, len(descriptions),
                          'distinct descriptions in the plain country.tab')
 
 
