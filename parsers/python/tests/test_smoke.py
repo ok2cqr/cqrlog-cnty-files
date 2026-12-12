@@ -46,9 +46,14 @@ class SmokeTest(unittest.TestCase):
         #
         # 23707 -> 23925 with docs/proposals/ctyfiles-ad1c-review-2026.md:
         # 11 prefix marks in AreaOK1RR.tbl, 6 held-back zone calls and 201
-        # entity corrections in CallResolution.tbl.  Any other movement
-        # wants explaining before this number is edited.
-        self.assertEqual(23925, table.count(),
+        # entity corrections in CallResolution.tbl.
+        #
+        # 23925 -> 24008 with the second AD1C pass (same proposal): 14 UK
+        # Intermediate/Foundation prefix marks in AreaOK1RR.tbl, 9 FCC-checked
+        # US calls and 60 dated special/DXpedition/UK calls in
+        # CallResolution.tbl.  Any other movement wants explaining before this
+        # number is edited.
+        self.assertEqual(24008, table.count(),
                          'mark count of the plain country.tab')
 
     def test_expanded_table_is_larger(self):
@@ -87,10 +92,10 @@ class SmokeTest(unittest.TestCase):
         # Moves on a data refresh, like the mark count above; 9056 -> 9059
         # with the India local patch (two lines replaced by four); 9059 ->
         # 9185 with the AD1C zone corrections; 9185 -> 9220 with the AD1C
-        # review.
+        # review; 9220 -> 9280 with its second pass.
         entries = reference_entries(testdata.plain_table())
         descriptions = {line.split('\t', 1)[1] for line in entries}
-        self.assertEqual(9220, len(descriptions),
+        self.assertEqual(9280, len(descriptions),
                          'distinct descriptions in the plain country.tab')
 
 

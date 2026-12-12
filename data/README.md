@@ -228,8 +228,27 @@ Generated where it says so by `tools/ad1c-us-entities.py`. Details, and
 everything deliberately left alone, in
 [../docs/proposals/ctyfiles-ad1c-review-2026.md](../docs/proposals/ctyfiles-ad1c-review-2026.md).
 
+### 5. AD1C review, second pass: UK Intermediate, dated special calls
+
+- `AreaOK1RR.tbl`, appended: UK Intermediate licences, which Ofcom has issued
+  as M8 / M9 + 3 letters since October 2025 (`M[89][A-Z]%%`, `MM[89]…`,
+  `MW[89]…`, …, from 2025-10-13; before that the lines answer nothing and
+  OK1RR's contest-call lines stay in charge), and the regional M7 Foundation
+  series (`MM7[A-Z]%%`, `MW7…`, …, from 2008-05-13 like OK1RR's `M6 M7`).
+- `CallResolution.tbl`, appended: 9 US calls held back in change 4 whose ULS
+  address agrees with AD1C, bounded by the last address change and the
+  cancellation; 22 UK calls AD1C places in Scotland, Wales, Northern Ireland
+  or the Isle of Man where a public listing confirms it; 38 special,
+  DXpedition and resident calls with researched operating dates.
+- `CallResolution.tbl`: three `=TO5M|St. Martin Island` lines inserted
+  **before** OK1RR's undated `=TO5M|Martinique`, which would otherwise win
+  every tie.
+
+Details in part 4 of
+[../docs/proposals/ctyfiles-ad1c-review-2026.md](../docs/proposals/ctyfiles-ad1c-review-2026.md).
+
 ### Pinned counts
 
-`tSmoke.PlainTableLoads` pins the mark count at 23925, 2365 higher than
-OK1RR's last release (4 + 2 + 2141 + 218). The Python and Go smoke tests also
-pin the distinct description count at 9220 (OK1RR: 9056).
+`tSmoke.PlainTableLoads` pins the mark count at 24008, 2448 higher than
+OK1RR's last release (4 + 2 + 2141 + 218 + 83). The Python and Go smoke tests
+also pin the distinct description count at 9280 (OK1RR: 9056).

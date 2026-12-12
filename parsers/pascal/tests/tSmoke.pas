@@ -76,9 +76,13 @@ begin
 
     23707 -> 23925 with docs/proposals/ctyfiles-ad1c-review-2026.md: 11
     prefix marks in AreaOK1RR.tbl, 6 held-back zone calls and 201 entity
-    corrections in CallResolution.tbl.  Any other movement wants
-    explaining before this number is edited. }
-  AssertEquals('mark count of the plain country.tab', 23925, T.Count);
+    corrections in CallResolution.tbl.
+
+    23925 -> 24008 with the second AD1C pass (same proposal): 14 UK
+    Intermediate/Foundation prefix marks in AreaOK1RR.tbl, 9 FCC-checked US
+    calls and 60 dated special/DXpedition/UK calls in CallResolution.tbl.
+    Any other movement wants explaining before this number is edited. }
+  AssertEquals('mark count of the plain country.tab', 24008, T.Count);
 end;
 
 procedure TSmokeTest.ExpandedTableIsLarger;
