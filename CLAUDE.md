@@ -195,10 +195,12 @@ Pascal has silently forked the contract.
 
 ## Packaging (`tools/build-cty-archive.sh`)
 
-The archive holds 15 members: 11 copied out of `data/`, 3 fetched live, and `README`
+The archive holds 16 members: 11 copied out of `data/`, 3 fetched live, `README`
 rendered from `packaging/cty/README` (which carries an `@@VERSION_DATE@@` placeholder —
-the committed file must keep it). Upstream's own archive has 14; ours adds
-`ContestName.tab`. Generated files never land in `data/`; `build/` is gitignored.
+the committed file must keep it), and `ver.dat`. Upstream's own archive has 14; ours adds
+`ContestName.tab` and `ver.dat`. The `ver.dat` member is identical to the published one:
+CQRLOG compares the version check against `ctyfiles/ver.dat`, not against file mtimes,
+which git and package installs reset. Generated files never land in `data/`; `build/` is gitignored.
 
 Things that will silently produce a wrong archive if changed:
 

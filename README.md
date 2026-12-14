@@ -240,10 +240,12 @@ fetched at build time instead of being stored — see below.
 
 ## Building a country file archive
 
-`tools/build-cty-archive.sh` assembles `cqrlog-cty.tar.gz`, the fifteen-file set
+`tools/build-cty-archive.sh` assembles `cqrlog-cty.tar.gz`, the sixteen-file set
 CQRLOG unpacks into `~/.config/cqrlog/ctyfiles`. Eleven members come straight out
 of `data/`; `lotw1.txt`, `eqsl.txt` and `MASTER.SCP` are fetched from their live
-sources, which is exactly why they need not be committed.
+sources, which is exactly why they need not be committed. `ver.dat` is in the
+archive as well as beside it, so CQRLOG knows the date of the set it holds
+without trusting file timestamps.
 
 ```sh
 tools/build-cty-archive.sh --out build/cty   # GNU tar required; on macOS TAR=gtar

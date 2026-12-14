@@ -2,7 +2,7 @@
 # Builds cqrlog-cty.tar.gz -- the CQRLOG country file set -- out of this
 # repository plus three files refetched from their live sources.
 #
-# Eleven of the fifteen files are OK1RR's, copied byte for byte out of data/.
+# Eleven of the sixteen files are OK1RR's, copied byte for byte out of data/.
 # The other three churn tens of thousands of lines per refresh and are
 # deliberately NOT in the repository (see data/README.md), so they are fetched
 # here instead:
@@ -28,8 +28,9 @@
 #   tools/build-cty-archive.sh [--version-date YYYY-MM-DD] [--out DIR]
 #                              [--sources DIR] [--offline]
 #
-#   --version-date  version stamp; also every member's mtime and ver.dat's
-#                   content.  Default: today, UTC.
+#   --version-date  version stamp; also every member's mtime and the content
+#                   of ver.dat, both the one inside the archive and beside it.
+#                   Default: today, UTC.
 #   --out           output directory.  Default: ./build/cty
 #   --sources       reuse (or populate) raw downloads here instead of a temp
 #                   dir.  Default: <out>/src
@@ -63,7 +64,7 @@ SCP_MIN_LINES=40000
 
 DXCC_FILES='Country.tab CallResolution.tbl AreaOK1RR.tbl CountryDel.tab Exceptions.tab Ambiguous.tbl us_states.tab'
 EXTRA_FILES='iota.tbl sat_name.tab prop_mode.tab ContestName.tab'
-MEMBER_COUNT=15
+MEMBER_COUNT=16
 
 TAR="${TAR:-tar}"
 GZIP_BIN="${GZIP_BIN:-gzip}"
@@ -266,7 +267,7 @@ else
     warn "scp: no '# Release' line in the first six lines"
 fi
 
-# --- 3. stage the fifteen members --------------------------------------
+# --- 3. stage the sixteen members --------------------------------------
 
 echo 'Staging members'
 
@@ -285,6 +286,11 @@ for f in $EXTRA_FILES; do cp "$repo/data/extra/$f" "$stage/$f"; done
 
 sed "s/@@VERSION_DATE@@/$VERSION_DATE/" "$repo/packaging/cty/README" > "$stage/README"
 grep -q '@@' "$stage/README" && die 'README still contains an unsubstituted placeholder'
+
+# The version travels inside the archive too: CQRLOG keeps it in ctyfiles/ as
+# the date of the data it has, since file mtimes say nothing once a copy of
+# the set has been through git or a package install.
+printf '%s' "$VERSION_DATE" > "$stage/ver.dat"
 
 chmod 0644 "$stage"/*
 
@@ -339,7 +345,7 @@ rm -f "$OUT/cqrlog-cty.tar" "$OUT/$ARCHIVE_NAME"
 "$GZIP_BIN" -n "$OUT/cqrlog-cty.tar"
 [ -f "$OUT/$ARCHIVE_NAME" ] || die "gzip did not produce $ARCHIVE_NAME"
 
-printf '%s' "$VERSION_DATE" > "$OUT/ver.dat"
+cp "$stage/ver.dat" "$OUT/ver.dat"
 
 # --- 6. round-trip the archive before anyone publishes it --------------
 
@@ -385,7 +391,7 @@ run "Rebuild DXCC statistics" from the QSO list.
 
 The country tables are the work of **Martin, OK1RR** (martin@ok1rr.com),
 redistributed with credit as CQRLOG has always redistributed them. Eleven of the
-fifteen files are his, byte for byte.
+sixteen files are his, byte for byte.
 
 ### Refreshed at build time
 
