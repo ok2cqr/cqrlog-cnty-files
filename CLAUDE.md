@@ -100,7 +100,8 @@ tools/compare-cty-archives.sh OLD NEW               # shrinkage guard; takes .ta
 
 `.github/workflows/cty-archive.yml` is the same script on `workflow_dispatch`, plus a
 GitHub Pages deploy and a release. Its `dry_run` input builds and validates without
-publishing either.
+publishing either. The run refuses an eQSL member list over 30 days old (their
+generator stalls now and then); `allow_stale_eqsl` turns that into a warning.
 
 The **Pages** copy is the canonical download — `https://ok2cqr.github.io/cqrlog-cnty-files/{ver.dat,cqrlog-cty.tar.gz}`,
 static files, one `200`, addresses that never change, hard-coded in CQRLOG. Do not

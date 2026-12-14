@@ -25,6 +25,10 @@ on:
         description: "Skip the previous-release shrinkage guard (all other checks still run)"
         type: boolean
         default: false
+      allow_stale_eqsl:
+        description: "Publish even if eQSL's member list is over 30 days old (their generator has stalled; the list is used as is)"
+        type: boolean
+        default: false
 
 # Least privilege by default; the job below asks for what it actually needs.
 permissions:
@@ -86,6 +90,8 @@ jobs:
             || { echo "::error::the build modified data/"; git diff --stat -- data/; exit 1; }
 
       - name: Check the eQSL export is fresh
+        env:
+          ALLOW_STALE: ${{ inputs.allow_stale_eqsl && '1' || '0' }}
         run: |
           set -eu
           stamp=$(sed -n 's/^eqsl_header_date=//p' build/cty/manifest.txt)
@@ -94,8 +100,10 @@ jobs:
             || { echo "::error::cannot parse the eQSL header date: $stamp"; exit 1; }
           age=$(( ( $(date -u +%s) - then_s ) / 86400 ))
           echo "eQSL export is $age day(s) old ($stamp)"
-          if [ "$age" -gt 30 ]; then
-            echo "::error::eQSL export is $age days old -- their generator has stalled, refusing to publish it as current"
+          if [ "$age" -gt 30 ] && [ "$ALLOW_STALE" = 1 ]; then
+            echo "::warning::eQSL export is $age days old -- published anyway (allow_stale_eqsl)"
+          elif [ "$age" -gt 30 ]; then
+            echo "::error::eQSL export is $age days old -- their generator has stalled, refusing to publish it as current (rerun with allow_stale_eqsl to accept it)"
             exit 1
           elif [ "$age" -gt 7 ]; then
             echo "::warning::eQSL export is $age days old"
