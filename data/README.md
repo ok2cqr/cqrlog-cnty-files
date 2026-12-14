@@ -247,8 +247,23 @@ everything deliberately left alone, in
 Details in part 4 of
 [../docs/proposals/ctyfiles-ad1c-review-2026.md](../docs/proposals/ctyfiles-ad1c-review-2026.md).
 
+### 6. New licence classes from national callsign schemes (2023–2024)
+
+`AreaOK1RR.tbl`, 4 lines appended. Each one only renames the licence class;
+no DXCC entity moves.
+
+- `DN9[A-Z][A-Z][A-Z]` → *"Federal Republic of Germany, Class N"*, from
+  2024-06-24 (BNetzA class N; OK1RR had DN9 as a training class).
+- `9W3[A-Z][A-Z][A-Z]` → *"West Malaysia, Class C (nationwide, may be East
+  Malaysia)"*, from 2023-07-24 (MCMC guideline; OK1RR: special station).
+- `5Z1[A-Z][A-Z]` / `5Z2[A-Z][A-Z]` → *"Kenya, Foundation / Intermediate
+  License"*, from 2024-02-01 (CA guidelines; OK1RR: special event station).
+
+Survey of the other administrations, and what was left alone, in
+[../docs/proposals/ctyfiles-prefix-schemes-2026.md](../docs/proposals/ctyfiles-prefix-schemes-2026.md).
+
 ### Pinned counts
 
-`tSmoke.PlainTableLoads` pins the mark count at 24008, 2448 higher than
-OK1RR's last release (4 + 2 + 2141 + 218 + 83). The Python and Go smoke tests
-also pin the distinct description count at 9280 (OK1RR: 9056).
+`tSmoke.PlainTableLoads` pins the mark count at 24012, 2452 higher than
+OK1RR's last release (4 + 2 + 2141 + 218 + 83 + 4). The Python and Go smoke
+tests also pin the distinct description count at 9284 (OK1RR: 9056).

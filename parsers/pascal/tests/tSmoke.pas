@@ -81,8 +81,11 @@ begin
     23925 -> 24008 with the second AD1C pass (same proposal): 14 UK
     Intermediate/Foundation prefix marks in AreaOK1RR.tbl, 9 FCC-checked US
     calls and 60 dated special/DXpedition/UK calls in CallResolution.tbl.
-    Any other movement wants explaining before this number is edited. }
-  AssertEquals('mark count of the plain country.tab', 24008, T.Count);
+
+    24008 -> 24012 with docs/proposals/ctyfiles-prefix-schemes-2026.md: DN9
+    class N, 9W3 class C, 5Z1/5Z2 in AreaOK1RR.tbl.  Any other movement
+    wants explaining before this number is edited. }
+  AssertEquals('mark count of the plain country.tab', 24012, T.Count);
 end;
 
 procedure TSmokeTest.ExpandedTableIsLarger;
