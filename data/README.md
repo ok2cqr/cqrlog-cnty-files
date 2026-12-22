@@ -262,8 +262,28 @@ no DXCC entity moves.
 Survey of the other administrations, and what was left alone, in
 [../docs/proposals/ctyfiles-prefix-schemes-2026.md](../docs/proposals/ctyfiles-prefix-schemes-2026.md).
 
+### 7. AD1C CTY-3640 (21 December 2026)
+
+`CallResolution.tbl`, 41 lines appended, 6 entries closed. Nothing is
+deleted: an entry AD1C no longer carries keeps its window.
+
+- 25 zone corrections (`tools/ad1c-zones.py`) and 4 US-family entity
+  corrections (`tools/ad1c-us-entities.py`). These start on the release date,
+  2026-12-21, not on 2026-01-01: AD1C learned of them in this release.
+- KM7INS (Hawaii) and W0MUD (Alaska), dated windows ending the day before
+  the FCC cancelled the licence.
+- Dated special calls: GB0WWA / GB1WWA / GB9WWA (Isle of Man, Guernsey,
+  Jersey, January 2026 and January 2027), the New Year calls R027NY (European
+  Russia), UE27X and UE27Z (Asiatic Russia) to 2027-01-10, and VK9/OE3GEA
+  (Cocos, 2027-01-19 to 01-22).
+- Closed: W5WTX (cancelled), AF4LL (moved to MD), and R7HJ/0, R9LY/P,
+  RU9MV/0, VE2ZL on 2026-12-20, the day before AD1C removed them.
+
+Details, and the calls left alone, in
+[../docs/proposals/ctyfiles-ad1c-cty3640.md](../docs/proposals/ctyfiles-ad1c-cty3640.md).
+
 ### Pinned counts
 
-`tSmoke.PlainTableLoads` pins the mark count at 24012, 2452 higher than
-OK1RR's last release (4 + 2 + 2141 + 218 + 83 + 4). The Python and Go smoke
-tests also pin the distinct description count at 9284 (OK1RR: 9056).
+`tSmoke.PlainTableLoads` pins the mark count at 24053, 2493 higher than
+OK1RR's last release (4 + 2 + 2141 + 218 + 83 + 4 + 41). The Python and Go
+smoke tests also pin the distinct description count at 9318 (OK1RR: 9056).

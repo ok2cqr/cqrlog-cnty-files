@@ -83,9 +83,12 @@ begin
     calls and 60 dated special/DXpedition/UK calls in CallResolution.tbl.
 
     24008 -> 24012 with docs/proposals/ctyfiles-prefix-schemes-2026.md: DN9
-    class N, 9W3 class C, 5Z1/5Z2 in AreaOK1RR.tbl.  Any other movement
-    wants explaining before this number is edited. }
-  AssertEquals('mark count of the plain country.tab', 24012, T.Count);
+    class N, 9W3 class C, 5Z1/5Z2 in AreaOK1RR.tbl.
+
+    24012 -> 24053 with docs/proposals/ctyfiles-ad1c-cty3640.md: 25 zone,
+    4 US-entity and 12 dated calls in CallResolution.tbl from AD1C CTY-3640.
+    Any other movement wants explaining before this number is edited. }
+  AssertEquals('mark count of the plain country.tab', 24053, T.Count);
 end;
 
 procedure TSmokeTest.ExpandedTableIsLarger;
