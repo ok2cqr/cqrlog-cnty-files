@@ -99,7 +99,7 @@ cd parsers/pascal && make test
 
 `tSmoke` pins the number of marks the tables load to, so a refresh that
 silently loses half a file fails there — and so does one that reverted the
-local changes, since together they are 2365 marks. Beyond that the suite tests
+local changes, since together they are 2540 marks. Beyond that the suite tests
 behaviour, not data, so it will not tell you which callsigns changed meaning.
 
 If it fails on the mark count, re-apply the changes from **Local changes** and
@@ -282,8 +282,20 @@ deleted: an entry AD1C no longer carries keeps its window.
 Details, and the calls left alone, in
 [../docs/proposals/ctyfiles-ad1c-cty3640.md](../docs/proposals/ctyfiles-ad1c-cty3640.md).
 
+### 8. AD1C CTY-3641 (24 December 2026)
+
+`CallResolution.tbl`, 47 lines appended, 1 entry closed.
+
+- `W1AW/<area><state>` (W1AW/7AZ, W1AW/9WI, ...) for the ARRL America250
+  finale, valid 2026-12-23 to 2026-12-31. Without them W1AW/4AL resolved to
+  Mexico, W1AW/4KY to Azerbaijan, and the rest to the W1 state group.
+- Closed: R9CS/P on 2026-12-23, the day before AD1C removed it.
+
+Details, and the calls left alone, in
+[../docs/proposals/ctyfiles-ad1c-cty3641.md](../docs/proposals/ctyfiles-ad1c-cty3641.md).
+
 ### Pinned counts
 
-`tSmoke.PlainTableLoads` pins the mark count at 24053, 2493 higher than
-OK1RR's last release (4 + 2 + 2141 + 218 + 83 + 4 + 41). The Python and Go
-smoke tests also pin the distinct description count at 9318 (OK1RR: 9056).
+`tSmoke.PlainTableLoads` pins the mark count at 24100, 2540 higher than
+OK1RR's last release (4 + 2 + 2141 + 218 + 83 + 4 + 41 + 47). The Python and Go
+smoke tests also pin the distinct description count at 9365 (OK1RR: 9056).

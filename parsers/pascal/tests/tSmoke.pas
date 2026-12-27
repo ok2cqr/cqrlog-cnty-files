@@ -87,8 +87,11 @@ begin
 
     24012 -> 24053 with docs/proposals/ctyfiles-ad1c-cty3640.md: 25 zone,
     4 US-entity and 12 dated calls in CallResolution.tbl from AD1C CTY-3640.
+
+    24053 -> 24100 with docs/proposals/ctyfiles-ad1c-cty3641.md: 47 dated
+    W1AW/<area><state> calls in CallResolution.tbl.
     Any other movement wants explaining before this number is edited. }
-  AssertEquals('mark count of the plain country.tab', 24053, T.Count);
+  AssertEquals('mark count of the plain country.tab', 24100, T.Count);
 end;
 
 procedure TSmokeTest.ExpandedTableIsLarger;

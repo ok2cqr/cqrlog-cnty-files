@@ -57,9 +57,12 @@ func TestPlainTableLoads(t *testing.T) {
 	//
 	// 24012 -> 24053 with docs/proposals/ctyfiles-ad1c-cty3640.md: 25 zone,
 	// 4 US-entity and 12 dated calls in CallResolution.tbl from AD1C CTY-3640.
+	//
+	// 24053 -> 24100 with docs/proposals/ctyfiles-ad1c-cty3641.md: 47 dated
+	// W1AW/<area><state> calls in CallResolution.tbl.
 	// Any other movement wants explaining before this number is edited.
-	if n := plainLoaded(t).count(); n != 24053 {
-		t.Errorf("mark count of the plain country.tab = %d, want 24053", n)
+	if n := plainLoaded(t).count(); n != 24100 {
+		t.Errorf("mark count of the plain country.tab = %d, want 24100", n)
 	}
 }
 
@@ -103,12 +106,13 @@ func TestDistinctDescriptionCountIsPinned(t *testing.T) {
 	// patch (two lines replaced by four); 9059 -> 9185 with the AD1C zone
 	// corrections; 9185 -> 9220 with the AD1C review;
 	// 9220 -> 9280 with its second pass; 9280 -> 9284 with the prefix-scheme
-	// review; 9284 -> 9318 with AD1C CTY-3640.
+	// review; 9284 -> 9318 with AD1C CTY-3640;
+	// 9318 -> 9365 with CTY-3641.
 	seen := make(map[string]bool)
 	for _, line := range referenceEntries(plainTable(t)) {
 		seen[line[strings.IndexByte(line, '\t')+1:]] = true
 	}
-	if len(seen) != 9318 {
-		t.Errorf("distinct descriptions in the plain country.tab = %d, want 9318", len(seen))
+	if len(seen) != 9365 {
+		t.Errorf("distinct descriptions in the plain country.tab = %d, want 9365", len(seen))
 	}
 }
