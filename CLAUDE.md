@@ -30,7 +30,7 @@ LCL, no database, **and no data-preparation step** (tables are assembled in memo
 ```sh
 cd parsers/pascal
 make                 # build the test runner (tests/dxcctests)
-make test            # run all 125 tests, ~4 s
+make test            # run all 128 tests, ~4 s
 make lookup          # build tools/dxcclookup
 make clean
 ```
@@ -69,7 +69,7 @@ explain the Latin-1 representation everything hangs on:
 
 ```sh
 cd parsers/python
-make test            # python3 -m unittest discover -s tests -t .  (129 tests)
+make test            # python3 -m unittest discover -s tests -t .  (132 tests)
 make compare         # tools/compare-with-pascal.sh -- dump-tables cmp x3 + ~930k-row
                      # corpus through both CLIs, stdout and stderr diffed, both variants
 tools/dxcclookup ... # flag- and output-identical to the Pascal dxcclookup
@@ -82,7 +82,7 @@ byte strings, so no encoding shim is needed — never convert engine text to run
 
 ```sh
 cd parsers/go
-make test            # go vet + go test ./...  (135 tests)
+make test            # go vet + go test ./...  (138 tests)
 make race            # the suite under -race; Engine is shared across goroutines
 make compare         # tools/compare-with-pascal.sh -- same three checks as Python's,
                      # corpus from parsers/python/tools/gen_corpus.py (needs python3)
@@ -134,7 +134,7 @@ stage 1 that probes the table passes the date, so splitting is date-sensitive th
 | `uDxccPattern` | matching, pattern length, specificity |
 | `uDxccEntry` | the 12 description fields, date validity |
 | `uDxccTable` | `LoadFromString` / `Find` / `Entry` — immutable once loaded |
-| `uDxccSuffixRules` | `Exceptions.tab`, `Ambiguous.tbl` |
+| `uDxccSuffixRules` | `Exceptions.tab`; `Ambiguous.tbl` via `IsAmbiguous`, an operator warning that never affects resolution |
 | `uDxccResolver` | callsign → lookup key, and the deleted-then-valid lookup |
 | `uDxccSource` | assembles both tables out of `data/dxcc` |
 
@@ -222,8 +222,9 @@ Things that will silently produce a wrong archive if changed:
 ## Known gaps (deliberate, carried over)
 
 - The US-state override is not ported; `us_states.tab` ships but nothing reads it.
-- `Ambiguous.tbl` is loaded into `TDxccSuffixRules` but the resolver does not consume it.
-- Nothing here is wired into CQRLOG, which still runs its original engine.
+- CQRLOG has run a copy of the Pascal parser since 2026-08 (`src/dxcc-parser/` in its
+  repository, called through `uDxccService.pas`). It is a copy, not a dependency: changes
+  here do not reach it by themselves, and it has its own `IsAmbiguous` in `uDxccService`.
 - `parsers/pascal/tools/mkconformance` is a committed arm64 Mach-O binary (it emits
   `collation.csv` / `lookup.csv` / `splitting.csv` conformance corpora); its source is not
   in the repository.

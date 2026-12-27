@@ -267,6 +267,11 @@ func reportOne(engine *dxcc.Engine, callsign, date string, explain bool) {
 		out("lat/lon  : " + e.Latitude + " " + e.Longitude)
 		out("valid    : " + e.ValidFrom + " - " + e.ValidTo)
 		out("table    : " + table)
+		ambiguous := "no"
+		if engine.Rules.IsAmbiguous(callsign) {
+			ambiguous = "yes"
+		}
+		out("ambiguous: " + ambiguous)
 	}
 }
 

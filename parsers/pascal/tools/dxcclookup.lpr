@@ -265,6 +265,7 @@ begin
     Writeln('lat/lon  : ', A.Entry.Latitude, ' ', A.Entry.Longitude);
     Writeln('valid    : ', A.Entry.ValidFrom, ' - ', A.Entry.ValidTo);
     Writeln('table    : ', BoolToStr(A.Deleted, 'country_del.tab', 'country.tab'));
+    Writeln('ambiguous: ', BoolToStr(Rules.IsAmbiguous(Callsign), 'yes', 'no'));
   end;
 end;
 

@@ -16,7 +16,8 @@
                      'LH' here means lighthouse, not the LH prefix.
 
     ambiguous.tab    prefixes that cannot be resolved from the prefix alone,
-                     so the caller has to ask the operator.
+                     so the operator has to be warned.  Never changes which
+                     country a callsign resolves to.
 
   Both are plain one-token-per-line files.  The legacy loaders
   (dDXCC.pas:1014-1048) read them with ReadLn and store the lines verbatim,
@@ -53,8 +54,14 @@ type
           how free-text suffixes like /LIGHTHOUSE are caught. }
     function IsIgnoredSuffix(const Suffix: string): Boolean;
 
-    { Is this prefix listed as unresolvable on its own? }
-    function IsAmbiguousPrefix(const Prefix: string): Boolean;
+    { Should the operator be warned that the prefix alone does not settle the
+      country?  Takes the whole callsign, upper case.  A flag beside the
+      resolution, not a step of it.  From dDXCC.IsAmbiguous (dDXCC.pas:855):
+        - no slash: some listed entry is a prefix of the callsign;
+        - slash: the first two characters, '/', and the one character after
+          the first slash must equal an entry (LU1ABC/Z -> LU/Z).
+      Forms like 3D2/OK1AA are therefore not flagged; see spec/ALGORITHM.md. }
+    function IsAmbiguous(const Callsign: string): Boolean;
 
     property Exceptions: TStringList read FExceptions;
     property Ambiguous: TStringList read FAmbiguous;
@@ -118,14 +125,28 @@ begin
   Result := HasNoDigit(Suffix) and (Length(Suffix) > 3);
 end;
 
-function TDxccSuffixRules.IsAmbiguousPrefix(const Prefix: string): Boolean;
+function TDxccSuffixRules.IsAmbiguous(const Callsign: string): Boolean;
 var
-  I: Integer;
+  I, Slash: Integer;
+  Probe: string;
 begin
-  for I := 0 to FAmbiguous.Count - 1 do
-    if FAmbiguous[I] = Prefix then
-      Exit(True);
   Result := False;
+  Slash := Pos('/', Callsign);
+  if Slash = 0 then
+  begin
+    { Pos of an empty string is 0, so a blank line never matches. }
+    for I := 0 to FAmbiguous.Count - 1 do
+      if Pos(FAmbiguous[I], Callsign) = 1 then
+        Exit(True);
+    Exit;
+  end;
+
+  if Length(Callsign) < 4 then
+    Exit;
+  Probe := Copy(Callsign, 1, 2) + '/' + Copy(Callsign, Slash + 1, 1);
+  for I := 0 to FAmbiguous.Count - 1 do
+    if FAmbiguous[I] = Probe then
+      Exit(True);
 end;
 
 end.

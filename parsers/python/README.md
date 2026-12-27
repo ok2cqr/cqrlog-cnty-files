@@ -12,7 +12,7 @@ no data preparation. Everything runs in place from a checkout, reading
 `data/dxcc/` directly.
 
 ```sh
-make test       # run the suite -- 129 tests, a few seconds
+make test       # run the suite -- 132 tests, a few seconds
 make compare    # differential verification against the Pascal reference
 make clean
 
@@ -209,7 +209,7 @@ reloading in place.
 
 ## About the tests
 
-129 tests, a 1:1 port of the Pascal suite's 125 plus four marked additions
+132 tests, a 1:1 port of the Pascal suite's 128 plus four marked additions
 (the distinct-description count, the post-checked scan-loop displacement, the
 specificity off-by-ones probed directly, and the compiled-matcher agreement
 sweep). The suite inherits the Pascal suite's shape:
@@ -238,7 +238,7 @@ sweep). The suite inherits the Pascal suite's shape:
 | `test_robustness` | 8 | hostile input, prefix sweeps |
 | `test_collation` | 12 | the 256-byte mapping, byte for byte |
 | `test_argentina` | 11 | provinces in character 4 |
-| `test_splitting` | 14 | callsign → key |
+| `test_splitting` | 17 | callsign → key, ambiguous-prefix flag |
 
 `tests/data/mini.tab` is a verbatim copy of the Pascal suite's fixture;
 change it in both places or not at all.
@@ -248,6 +248,4 @@ change it in both places or not at all.
 - The **US-state override** is not ported. `us_states.tab` ships in
   `data/dxcc/` but nothing reads it. (Not ported in the Pascal reference
   either.)
-- `Ambiguous.tbl` is loaded into `DxccSuffixRules` but the resolver does not
-  consume it yet — same as the reference.
-- Nothing here is wired into CQRLOG. That is a separate piece of work.
+- CQRLOG does not use this port; it runs a copy of the Pascal parser.

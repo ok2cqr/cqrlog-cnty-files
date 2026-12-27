@@ -9,7 +9,7 @@ run.
 
 ```sh
 make            # build the test runner
-make test       # run it -- 125 tests, ~6 s
+make test       # run it -- 128 tests, ~6 s
 make lookup     # build tools/dxcclookup
 make clean
 ```
@@ -63,7 +63,7 @@ tables.)
 
 ## About the tests
 
-125 tests. They were originally written **differentially**, against the original
+128 tests. They were originally written **differentially**, against the original
 CQRLOG engine compiled into the same binary, so that every assertion ran twice
 and the two answers were compared. That engine is not carried into this
 repository, which changes what some of the tests look like:
@@ -92,7 +92,7 @@ comparisons, zero disagreements.
 | `tRobustness` | 8 | hostile input, prefix sweeps |
 | `tCollation` | 12 | the 256-byte mapping, byte for byte |
 | `tArgentina` | 11 | provinces in character 4 |
-| `tSplitting` | 14 | callsign → key |
+| `tSplitting` | 17 | callsign → key, ambiguous-prefix flag |
 
 `tests/uRefParser.pas` deserves a mention: it is a second, independent
 implementation of the file format, written from the format rather than from the
@@ -104,6 +104,5 @@ not.
 
 - The **US-state override** is not ported. `us_states.tab` ships in
   `data/dxcc/` but nothing reads it.
-- `Ambiguous.tbl` is loaded into `TDxccSuffixRules` but the resolver does not
-  consume it yet.
-- Nothing here is wired into CQRLOG. That is a separate piece of work.
+- CQRLOG runs a copy of this parser (`src/dxcc-parser/` in its repository);
+  changes made here have to be carried over by hand.

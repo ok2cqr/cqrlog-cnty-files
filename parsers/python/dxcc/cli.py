@@ -192,10 +192,10 @@ class _Engine:
         self.deleted = DxccTable()
         self.deleted.load_from_string(build_deleted_table(opts.data_dir))
 
-        rules = DxccSuffixRules()
-        rules.load_exceptions(source_path(opts.data_dir, EXCEPTIONS_FILE_NAME))
-        rules.load_ambiguous(source_path(opts.data_dir, AMBIGUOUS_FILE_NAME))
-        self.resolver = DxccResolver(self.valid, self.deleted, rules)
+        self.rules = DxccSuffixRules()
+        self.rules.load_exceptions(source_path(opts.data_dir, EXCEPTIONS_FILE_NAME))
+        self.rules.load_ambiguous(source_path(opts.data_dir, AMBIGUOUS_FILE_NAME))
+        self.resolver = DxccResolver(self.valid, self.deleted, self.rules)
 
 
 @dataclass
@@ -248,6 +248,7 @@ def _report_one(engine: _Engine, callsign: str, date: str, explain: bool) -> Non
         _out('lat/lon  : ' + answer.entry.latitude + ' ' + answer.entry.longitude)
         _out('valid    : ' + answer.entry.valid_from + ' - ' + answer.entry.valid_to)
         _out('table    : ' + ('country_del.tab' if answer.deleted else 'country.tab'))
+        _out('ambiguous: ' + ('yes' if engine.rules.is_ambiguous(callsign) else 'no'))
 
 
 def _report_csv(engine: _Engine, file_name: str) -> None:

@@ -240,6 +240,33 @@ class SplittingTests(unittest.TestCase):
             self.assertNotEqual('\x01', self.new_key(short),
                                 'splitting ' + short + ' should not raise')
 
+    # --- the ambiguous-prefix warning -------------------------------------
+
+    def check_ambiguous(self, calls, expected: bool) -> None:
+        rules = DxccSuffixRules()
+        rules.load_ambiguous(testdata.ambiguous_file())
+        for call in calls:
+            with self.subTest(call=call):
+                self.assertEqual(expected, rules.is_ambiguous(call))
+
+    def test_ambiguous_without_slash_matches_from_the_start(self):
+        self.check_ambiguous(('3D2', '3D2AG', 'R1ABC', 'J42004P'), True)
+        self.check_ambiguous(('', '3D', '3d2ag', 'OK1AA', 'LU1ABC', 'LU1ZA'), False)
+
+    def test_ambiguous_with_slash_probes_two_characters_and_the_suffix_initial(self):
+        self.check_ambiguous(('LU1ABC/Z', 'LU1ABC/ZA', 'LU/Z'), True)
+        # 3D2/OK1AA probes 3D/O and 3D2AG/P probes 3D/P, so neither is
+        # flagged even though 3D2 is listed.  That is what CQRLOG does.
+        self.check_ambiguous((
+            'LU1ABC/P', 'LU1ABC/P/Z', 'LU1ABC/', 'L/Z', '/Z', '3D2/OK1AA',
+            '3D2AG/P', 'OK1AA/Z'), False)
+
+    def test_blank_ambiguous_line_matches_nothing(self):
+        rules = DxccSuffixRules()
+        rules.ambiguous = ['']
+        for call in ('', 'OK1AA', 'LU1ABC/Z'):
+            self.assertFalse(rules.is_ambiguous(call))
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -8,7 +8,10 @@ package dxcc
 // that nothing else moved.  Where a comment says "the original produced X",
 // X was measured from that engine before it was retired.
 
-import "testing"
+import (
+	"os"
+	"testing"
+)
 
 // The letters the original leaves out of its suffix-letter set AND that the
 // country files do not patch up with an explicit slash pattern.  /W and /X
@@ -219,4 +222,36 @@ func TestShortCallsignsDoNotCorruptMemory(t *testing.T) {
 			newKey(t, short)
 		}()
 	}
+}
+
+// --- the ambiguous-prefix warning ------------------------------------------
+
+func checkAmbiguous(t *testing.T, rules *SuffixRules, calls []string, expected bool) {
+	t.Helper()
+	for _, call := range calls {
+		if got := rules.IsAmbiguous(call); got != expected {
+			t.Errorf("IsAmbiguous(%q) = %v, want %v", call, got, expected)
+		}
+	}
+}
+
+func TestAmbiguousWithoutSlashMatchesFromTheStart(t *testing.T) {
+	rules := LoadSuffixRules(os.DirFS(dxccDataDir(t)))
+	checkAmbiguous(t, rules, []string{"3D2", "3D2AG", "R1ABC", "J42004P"}, true)
+	checkAmbiguous(t, rules, []string{"", "3D", "3d2ag", "OK1AA", "LU1ABC", "LU1ZA"}, false)
+}
+
+func TestAmbiguousWithSlashProbesTwoCharactersAndTheSuffixInitial(t *testing.T) {
+	rules := LoadSuffixRules(os.DirFS(dxccDataDir(t)))
+	checkAmbiguous(t, rules, []string{"LU1ABC/Z", "LU1ABC/ZA", "LU/Z"}, true)
+	// 3D2/OK1AA probes 3D/O and 3D2AG/P probes 3D/P, so neither is flagged
+	// even though 3D2 is listed.  That is what CQRLOG does.
+	checkAmbiguous(t, rules, []string{
+		"LU1ABC/P", "LU1ABC/P/Z", "LU1ABC/", "L/Z", "/Z", "3D2/OK1AA", "3D2AG/P",
+		"OK1AA/Z",
+	}, false)
+}
+
+func TestBlankAmbiguousLineMatchesNothing(t *testing.T) {
+	checkAmbiguous(t, NewSuffixRules("", "\n"), []string{"", "OK1AA", "LU1ABC/Z"}, false)
 }

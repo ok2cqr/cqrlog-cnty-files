@@ -167,8 +167,10 @@ One prefix per line. Prefixes that cannot be resolved from the prefix alone.
 3Y0
 ```
 
-Loaded by the splitting layer. Note that the reference implementation loads this
-file but does not yet consume it — see the open item in the top-level README.
+A second shape, two characters, a slash and one more (`LU/Z`), covers callsigns
+with a suffix. The file only drives a warning to the operator and never changes
+which country is found; the matching rule is in
+[ALGORITHM.md](ALGORITHM.md), section 6, *The ambiguous-prefix flag*.
 
 ### `us_states.tab`
 

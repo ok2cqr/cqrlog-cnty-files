@@ -41,6 +41,7 @@ type
     function NewKey(const Callsign: string; const ADate: string = '2020/01/01'): string;
     function CountryFor(const Callsign: string): string;
     function AdifFor(const Callsign: string): Integer;
+    procedure CheckAmbiguous(const Calls: array of string; Expected: Boolean);
   protected
     procedure SetUp; override;
     procedure TearDown; override;
@@ -64,6 +65,11 @@ type
     procedure UsCallsMoveToTheWDistrict;
     procedure VerbatimSlashEntriesNeedNoSplitting;
     procedure ShortCallsignsDoNotCorruptMemory;
+
+    { --- the ambiguous-prefix warning ----------------------------------- }
+    procedure AmbiguousWithoutSlashMatchesFromTheStart;
+    procedure AmbiguousWithSlashProbesTwoCharactersAndTheSuffixInitial;
+    procedure BlankAmbiguousLineMatchesNothing;
   end;
 
 implementation
@@ -354,6 +360,41 @@ begin
   for I := Low(Shorts) to High(Shorts) do
     AssertTrue('splitting ' + Shorts[I] + ' should not raise',
       NewKey(Shorts[I]) <> #1);
+end;
+
+{ --- the ambiguous-prefix warning ------------------------------------- }
+
+procedure TSplittingTests.CheckAmbiguous(const Calls: array of string;
+  Expected: Boolean);
+var
+  I: Integer;
+begin
+  for I := Low(Calls) to High(Calls) do
+    AssertEquals('ambiguous: "' + Calls[I] + '"', Expected,
+      FRules.IsAmbiguous(Calls[I]));
+end;
+
+procedure TSplittingTests.AmbiguousWithoutSlashMatchesFromTheStart;
+begin
+  CheckAmbiguous(['3D2', '3D2AG', 'R1ABC', 'J42004P'], True);
+  CheckAmbiguous(['', '3D', '3d2ag', 'OK1AA', 'LU1ABC', 'LU1ZA'], False);
+end;
+
+procedure TSplittingTests.AmbiguousWithSlashProbesTwoCharactersAndTheSuffixInitial;
+begin
+  CheckAmbiguous(['LU1ABC/Z', 'LU1ABC/ZA', 'LU/Z'], True);
+  { 3D2/OK1AA probes 3D/O and 3D2AG/P probes 3D/P, so neither is flagged even
+    though 3D2 is listed.  That is what CQRLOG does. }
+  CheckAmbiguous([
+    'LU1ABC/P', 'LU1ABC/P/Z', 'LU1ABC/', 'L/Z', '/Z', '3D2/OK1AA',
+    '3D2AG/P', 'OK1AA/Z'], False);
+end;
+
+procedure TSplittingTests.BlankAmbiguousLineMatchesNothing;
+begin
+  FRules.Ambiguous.Clear;
+  FRules.Ambiguous.Add('');
+  CheckAmbiguous(['', 'OK1AA', 'LU1ABC/Z'], False);
 end;
 
 initialization

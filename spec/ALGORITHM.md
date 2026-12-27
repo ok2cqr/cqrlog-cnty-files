@@ -194,6 +194,28 @@ Probe the **deleted table first**, then the valid one, both in prefix mode.
 Deleted-first is what makes `OK1AYY` on 1992-12-12 resolve to Czechoslovakia
 (ADIF 218) rather than to a modern Czech entity.
 
+### The ambiguous-prefix flag
+
+Separate from both stages: a yes/no answer to "should the operator be warned that
+the prefix alone does not settle the country?". CQRLOG shows it as the label
+*Ambiguous prefix* next to the callsign. It **must not** influence the key or the
+country, and it takes no date.
+
+The input is the whole callsign, upper case; comparison is case-sensitive. With
+the lines of `Ambiguous.tbl` as entries:
+
+1. **No slash:** flagged when any entry is a prefix of the callsign. `3D2AG`
+   starts with `3D2`. A blank line matches nothing.
+2. **With a slash:** a callsign shorter than four characters is not flagged.
+   Otherwise build a probe from the first two characters, `/`, and the one
+   character after the *first* slash (nothing, if the slash is last). Flagged
+   when the probe **equals** an entry. `LU1ABC/Z` gives `LU/Z`, which may be
+   Antarctica.
+
+Rule 2 never consults the plain entries, so `3D2/OK1AA` (probe `3D/O`) and
+`3D2AG/P` (probe `3D/P`) are not flagged although `3D2` is listed. This is the
+original's behaviour; reproduce it.
+
 ## 7. Argentina — the one deliberate departure
 
 Argentine provinces are encoded in the **fourth character** of the callsign, not

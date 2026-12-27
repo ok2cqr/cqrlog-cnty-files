@@ -12,7 +12,7 @@ data preparation. Everything runs in place from a checkout, reading
 `data/dxcc/` directly.
 
 ```sh
-make test       # go vet + the suite -- 135 tests, under a second
+make test       # go vet + the suite -- 138 tests, under a second
 make race       # the suite under the race detector
 make compare    # differential verification against the Pascal reference
 make lookup     # build bin/dxcclookup
@@ -164,7 +164,7 @@ a quick pass.
 
 ## About the tests
 
-135 tests: the Python suite's 129 (the Pascal 125 plus its four additions),
+138 tests: the Python suite's 132 (the Pascal 128 plus its four additions),
 ported one to one, plus six for the Go-only `Engine` layer — including a
 concurrency test that is only meaningful under `make race`. The Python
 suite's compiled-regex agreement sweep becomes a sweep asserting that
@@ -181,7 +181,7 @@ of the real table.
 | `robustness_test.go` | 8 | hostile input, prefix sweeps |
 | `collation_test.go` | 12 | the 256-byte mapping, byte for byte |
 | `argentina_test.go` | 11 | provinces in character 4 |
-| `splitting_test.go` | 14 | callsign → key |
+| `splitting_test.go` | 17 | callsign → key, ambiguous-prefix flag |
 | `engine_test.go` | 6 | `Engine`, concurrency (+ two benchmarks) |
 
 The suite has the same shape as the Pascal and Python ones: values measured
@@ -197,6 +197,4 @@ places or not at all.
 
 - The **US-state override** is not ported; `us_states.tab` is unread (as in
   the reference).
-- `Ambiguous.tbl` is loaded into `SuffixRules` but the resolver does not
-  consume it — same as the reference.
 - There is no HTTP server here. `Engine` is the piece one would be built on.

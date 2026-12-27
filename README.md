@@ -31,7 +31,7 @@ data preparation step**.
 
 ```sh
 cd parsers/pascal
-make test          # 125 tests, ~6 s
+make test          # 128 tests, ~6 s
 make lookup        # build the command-line tool
 ```
 
@@ -283,12 +283,11 @@ Both are spelled out in `packaging/cty/README`, which travels inside the archive
 
 ## Status
 
-The Pascal implementation is complete and tested but **not yet wired into
-CQRLOG**, which still runs its original engine. Known gaps, carried over
-deliberately:
+The Pascal implementation is complete and tested, and CQRLOG has run a copy of
+it (`src/dxcc-parser/` in its repository) since August 2026. Known gaps, carried
+over deliberately:
 
 - The **US-state override** is not ported; `us_states.tab` ships but is unread.
-- `Ambiguous.tbl` is loaded but not yet consumed by the resolver.
 - `data/dxcc/` carries **local changes** on top of OK1RR's last release,
   which nobody upstream maintains any more: Czech call areas between
   1993-01-01 and 2005-04-30, and India split into General / Restricted Grade

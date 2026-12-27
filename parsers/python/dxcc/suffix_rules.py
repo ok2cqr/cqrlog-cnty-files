@@ -6,9 +6,8 @@ reaches the table parser.
                      'LH' here means lighthouse, not the LH prefix.
 
     Ambiguous.tbl    prefixes that cannot be resolved from the prefix alone,
-                     so the caller has to ask the operator.  Loaded for
-                     parity with the reference implementation, but -- like
-                     there -- not yet consumed by the resolver.
+                     so the operator has to be warned.  Never changes which
+                     country a callsign resolves to.
 
 Both are plain one-token-per-line files.  The legacy loaders read them with
 ReadLn and store the lines verbatim, without trimming, so that is what
@@ -61,6 +60,23 @@ class DxccSuffixRules:
             return True
         return _has_no_digit(suffix) and len(suffix) > 3
 
-    def is_ambiguous_prefix(self, prefix: str) -> bool:
-        """Is this prefix listed as unresolvable on its own?"""
-        return prefix in self.ambiguous
+    def is_ambiguous(self, callsign: str) -> bool:
+        """Should the operator be warned that the prefix alone does not
+        settle the country?  Takes the whole callsign, upper case.
+
+        A flag beside the resolution, not a step of it:
+          - no slash: some listed entry is a prefix of the callsign;
+          - slash: the first two characters, '/', and the one character
+            after the first slash must equal an entry (LU1ABC/Z -> LU/Z).
+        Forms like 3D2/OK1AA are therefore not flagged; see
+        spec/ALGORITHM.md.
+        """
+        slash = callsign.find('/')
+        if slash == -1:
+            # A blank line never matches, as with Pascal's Pos.
+            return any(entry != '' and callsign.startswith(entry)
+                       for entry in self.ambiguous)
+        if len(callsign) < 4:
+            return False
+        probe = callsign[:2] + '/' + callsign[slash + 1:slash + 2]
+        return probe in self.ambiguous

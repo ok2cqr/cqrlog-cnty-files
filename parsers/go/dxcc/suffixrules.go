@@ -7,9 +7,9 @@ package dxcc
 //	                 be thrown away.  DL1ABC/LH is still Germany, not Norway
 //	                 -- 'LH' here means lighthouse, not the LH prefix.
 //
-//	Ambiguous.tbl    prefixes that cannot be resolved from the prefix alone.
-//	                 Loaded for parity with the reference implementation,
-//	                 but -- like there -- not yet consumed by the resolver.
+//	Ambiguous.tbl    prefixes that cannot be resolved from the prefix alone,
+//	                 so the operator has to be warned.  Never changes which
+//	                 country a callsign resolves to.
 //
 // Both are plain one-token-per-line files.  The legacy loaders read them
 // with ReadLn and store the lines verbatim, without trimming, so that is
@@ -18,6 +18,7 @@ package dxcc
 import (
 	"io/fs"
 	"os"
+	"strings"
 )
 
 // SuffixRules holds Exceptions.tab and Ambiguous.tbl.  Immutable once
@@ -97,8 +98,30 @@ func (r *SuffixRules) IsIgnoredSuffix(suffix string) bool {
 	return hasNoDigit(suffix) && len(suffix) > 3
 }
 
-// IsAmbiguousPrefix reports whether this prefix is listed as unresolvable
-// on its own.
-func (r *SuffixRules) IsAmbiguousPrefix(prefix string) bool {
-	return contains(r.Ambiguous, prefix)
+// IsAmbiguous reports whether the operator should be warned that the prefix
+// alone does not settle the country.  It takes the whole callsign, upper
+// case, and is a flag beside the resolution, not a step of it.  Without a
+// slash, some listed entry must be a prefix of the callsign; with one, the
+// first two characters, '/', and the one character after the first slash
+// must equal an entry (LU1ABC/Z -> LU/Z).  Forms like 3D2/OK1AA are
+// therefore not flagged; see spec/ALGORITHM.md.
+func (r *SuffixRules) IsAmbiguous(callsign string) bool {
+	slash := strings.IndexByte(callsign, '/')
+	if slash == -1 {
+		for _, entry := range r.Ambiguous {
+			// A blank line never matches, as with Pascal's Pos.
+			if entry != "" && strings.HasPrefix(callsign, entry) {
+				return true
+			}
+		}
+		return false
+	}
+	if len(callsign) < 4 {
+		return false
+	}
+	suffix := callsign[slash+1:]
+	if len(suffix) > 1 {
+		suffix = suffix[:1]
+	}
+	return contains(r.Ambiguous, callsign[:2]+"/"+suffix)
 }
